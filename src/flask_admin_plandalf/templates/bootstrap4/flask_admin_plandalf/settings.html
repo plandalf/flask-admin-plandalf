@@ -1,0 +1,15 @@
+{% extends 'admin/master.html' %}
+{% import 'admin/lib.html' as lib with context %}
+{% block body %}
+<form method="post">
+  {{ form.hidden_tag() }}{% if form.csrf_token is defined %}
+  {% for error in form.csrf_token.errors %}<p class="alert alert-danger">{{ error }}</p>{% endfor %}{% endif %}
+  {{ lib.render_field(form,form.host) }}
+  {{ lib.render_field(form,form.mode) }}
+  <div class="form-check mb-3">
+    {{ form.everywhere(class_="form-check-input") }}
+    {{ form.everywhere.label(class_="form-check-label") }}
+  </div>
+  <button type="submit" class="btn btn-primary">Save</button>
+</form>
+{% endblock %}
